@@ -56,7 +56,7 @@ jobs:
         run: |
           cp .env.example .env
           docker compose up -d --build --wait --wait-timeout 240
-          curl -fsS localhost:4000/ready
+          curl -fsS localhost:4901/ready
       - if: failure()
         run: docker compose logs --tail 100
       - name: Build the hosting image
