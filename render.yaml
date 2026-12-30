@@ -4,6 +4,7 @@ services:
     name: routesphere
     runtime: docker
     plan: free
+    region: singapore
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
     envVars:
