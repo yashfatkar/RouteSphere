@@ -1,0 +1,772 @@
+{
+  "info": {
+    "name": "RouteSphere API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000/api/v1"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Sign in",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set('token', pm.response.json().accessToken)"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "description": "Allowed for: public",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"dispatcher@demo.test\",\"password\":\"Demo@1234\"}"
+        }
+      }
+    },
+    {
+      "name": "Get a new access token using the refresh cookie",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/refresh",
+        "description": "Allowed for: public",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Sign out",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/logout",
+        "description": "Allowed for: public",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "List the shipments you may see. Filters: status, delayed, search, page, pageSize",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/shipments",
+        "description": "Allowed for: any role",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Create a shipment",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/shipments",
+        "description": "Allowed for: customer, dispatcher",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "One shipment with its history and proof of delivery",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/shipments/:id",
+        "description": "Allowed for: any role",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Arrival time, and the live position while it is on the road",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/shipments/:id/tracking",
+        "description": "Allowed for: any role",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Sample shipping label as text",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/shipments/:id/label",
+        "description": "Allowed for: warehouse, dispatcher",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Mark as received in the warehouse",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/shipments/:id/receive",
+        "description": "Allowed for: warehouse",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cancel before it leaves",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/shipments/:id/cancel",
+        "description": "Allowed for: customer, dispatcher",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Deliver with name and signature",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/shipments/:id/deliver",
+        "description": "Allowed for: driver",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Report a failed delivery",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/shipments/:id/fail",
+        "description": "Allowed for: driver",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "List trips. A driver sees only their own",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/trips",
+        "description": "Allowed for: dispatcher, admin, driver",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Work out the best stop order without saving",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/trips/preview",
+        "description": "Allowed for: dispatcher",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Create a trip. Needs an Idempotency-Key header",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/trips",
+        "description": "Allowed for: dispatcher",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "One trip with its stops",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/trips/:id",
+        "description": "Allowed for: dispatcher, admin, driver",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Location history of a trip",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/trips/:id/path",
+        "description": "Allowed for: dispatcher, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Start a planned trip",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/trips/:id/start",
+        "description": "Allowed for: driver",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cancel a planned trip",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/trips/:id/cancel",
+        "description": "Allowed for: dispatcher",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Send one location event",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/trips/:id/gps",
+        "description": "Allowed for: driver",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Demo: move the vehicle a little",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/trips/:id/simulate",
+        "description": "Allowed for: driver, dispatcher",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "List warehouses",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/warehouses",
+        "description": "Allowed for: any role",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "List customers",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/customers",
+        "description": "Allowed for: dispatcher",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "List vehicles",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/vehicles",
+        "description": "Allowed for: dispatcher, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Add a vehicle",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/vehicles",
+        "description": "Allowed for: admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "List drivers",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/drivers",
+        "description": "Allowed for: dispatcher, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Add a driver with a login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/drivers",
+        "description": "Allowed for: admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Set on duty or off duty",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/drivers/:id",
+        "description": "Allowed for: admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "List maintenance jobs",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/maintenance",
+        "description": "Allowed for: admin, dispatcher",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Plan a maintenance job",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/maintenance",
+        "description": "Allowed for: admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Move a job to the workshop or finish it",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/maintenance/:id",
+        "description": "Allowed for: admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Totals, on-time numbers and fleet report",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/analytics",
+        "description": "Allowed for: admin, dispatcher",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Address search (sample map provider)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/places",
+        "description": "Allowed for: any role",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "List messages",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/notifications",
+        "description": "Allowed for: any role",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Send a failed message again",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/notifications/:id/retry",
+        "description": "Allowed for: dispatcher, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Delivery receipt from the message provider. Needs an X-Signature header (HMAC SHA-256 of the body)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/webhooks/messages",
+        "description": "Allowed for: signed",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Ask a question. The answer arrives as server-sent events: text, then done",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/assistant/ask",
+        "description": "Allowed for: any role",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Say if an answer helped, or correct it",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/assistant/:id/feedback",
+        "description": "Allowed for: any role",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Assistant numbers for the last 7 days",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/assistant/usage",
+        "description": "Allowed for: admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "List help documents",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/assistant/docs",
+        "description": "Allowed for: admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Add or change a help document",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/assistant/docs",
+        "description": "Allowed for: admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Delete a help document",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/assistant/docs/:id",
+        "description": "Allowed for: admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "List plans made by the dispatch helper",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/helper/runs",
+        "description": "Allowed for: dispatcher",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ask the helper for a trip plan",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/helper/runs",
+        "description": "Allowed for: dispatcher",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Approve a plan and create the trip",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/helper/runs/:id/approve",
+        "description": "Allowed for: dispatcher",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Reject a plan",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/helper/runs/:id/reject",
+        "description": "Allowed for: dispatcher",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Read-only tools in Model Context Protocol format",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/helper/mcp",
+        "description": "Allowed for: any role",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    }
+  ]
+}
